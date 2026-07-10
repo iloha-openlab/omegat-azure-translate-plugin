@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v0.5.0]
+* The minimum required OmegaT version is 6.0.0
+* Minimum Java version is 11
+
 ## [v0.4.0]
 
 * Fix a query when disabled "automatically call" but no cached entry is found. (#7,#9)
@@ -40,8 +44,9 @@ All notable changes to this project will be documented in this file.
 
 * First alpha release
 
-[Unreleased]: https://github.com/omegat-org/azure-translate-plugin/compare/v0.4.0...HEAD
-[v0.4.0]: https://github.com/omegat-org/azure-translate-plugin/compare/v0.3.2...v0.4.0
+[Unreleased]: https://github.com/iloha-openlab/azure-translate-plugin/compare/v0.5.0...HEAD
+[v0.5.0]: https://github.com/iloha-openlab/azure-translate-plugin/compare/v0.4.0...v0.5.0
+[v0.4.0]: https://github.com/iloha-openlab/azure-translate-plugin/compare/v0.3.2...v0.4.0
 [v0.3.2]: https://github.com/omegat-org/azure-translate-plugin/compare/v0.3.1...v0.3.2
 [v0.3.1]: https://github.com/omegat-org/azure-translate-plugin/compare/v0.3.0...v0.3.1
 [v0.3.0]: https://github.com/omegat-org/azure-translate-plugin/compare/v0.2.0...v0.3.0
