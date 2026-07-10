@@ -41,11 +41,15 @@ java {
 }
 
 omegat {
-    version("5.8.0") // target java version is 8
+    version("6.0.0") // target java version is 8
     pluginClass("org.omegat.connectors.machinetranslators.azure.MicrosoftTranslatorAzure")
     packIntoJarFileFilter = {it.exclude("META-INF/**/*", "module-info.class", "kotlin/**/*")}
 }
 
+tasks.wrapper {
+    distributionType = Wrapper.DistributionType.BIN
+    gradleVersion = "9.6.1"
+}
 
 repositories {
     mavenCentral()
