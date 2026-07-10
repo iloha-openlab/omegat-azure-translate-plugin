@@ -56,9 +56,7 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.jackson.core)
-    implementation(libs.jackson.annotations)
-    implementation(libs.jackson.databind)
+    implementation(libs.bundles.jackson)
     testImplementation(libs.bundles.junit)
     testImplementation(libs.wiremock)
 }
