@@ -58,6 +58,7 @@ repositories {
 dependencies {
     implementation(libs.bundles.jackson)
     testImplementation(libs.bundles.junit)
+    testImplementation(libs.commons.io)
     testImplementation(libs.wiremock)
 }
 

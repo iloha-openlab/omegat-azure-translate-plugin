@@ -35,11 +35,11 @@ import java.io.IOException;
 import java.nio.file.Files;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import org.apache.commons.io.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import wiremock.org.apache.commons.io.FileUtils;
 
 public class TestAzureTranslatorV3 {
 
