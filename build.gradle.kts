@@ -7,9 +7,9 @@ plugins {
     signing
     distribution
     id("org.gradle.crypto.checksum") version "1.4.0"
-    id("com.diffplug.spotless") version "6.12.0"
-    id("org.omegat.gradle") version "2.0.0-rc2"
-    id("com.palantir.git-version") version "3.0.0" apply false
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.omegat)
+    alias(libs.plugins.git.version) apply false
 }
 
 val dotgit = project.file(".git")
@@ -36,12 +36,12 @@ if (dotgit.exists()) {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(8))
+        languageVersion.set(JavaLanguageVersion.of(11))
     }
 }
 
 omegat {
-    version("6.0.0") // target java version is 8
+    version("6.0.0")
     pluginClass("org.omegat.connectors.machinetranslators.azure.MicrosoftTranslatorAzure")
     packIntoJarFileFilter = {it.exclude("META-INF/**/*", "module-info.class", "kotlin/**/*")}
 }
@@ -56,13 +56,11 @@ repositories {
 }
 
 dependencies {
-    implementation("com.fasterxml.jackson.core:jackson-core:2.13.4")
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.13.4")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.13.4")
-    implementation("com.github.ben-manes.caffeine:caffeine:2.9.3")
-    implementation("com.github.ben-manes.caffeine:jcache:2.9.3")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.8.1")
-    testImplementation("com.github.tomakehurst:wiremock-jre8-standalone:2.35.0")
+    implementation(libs.jackson.core)
+    implementation(libs.jackson.annotations)
+    implementation(libs.jackson.databind)
+    testImplementation(libs.junit.jupiter.api)
+    testImplementation(libs.wiremock)
 }
 
 tasks.withType<Test>().configureEach {
