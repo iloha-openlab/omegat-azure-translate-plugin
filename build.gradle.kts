@@ -59,7 +59,7 @@ dependencies {
     implementation(libs.jackson.core)
     implementation(libs.jackson.annotations)
     implementation(libs.jackson.databind)
-    testImplementation(libs.junit.jupiter.api)
+    testImplementation(libs.bundles.junit)
     testImplementation(libs.wiremock)
 }
 
