@@ -1,7 +1,7 @@
 [versions]
 jackson = "2.22.1"
 jackson_annotations = "2.22"
-junit = "5.14.0"
+junit = "6.1.1"
 wiremock = "3.13.2"
 spotless-plugin = "8.7.0"
 omegat-plugin = "2.0.0-rc2"
