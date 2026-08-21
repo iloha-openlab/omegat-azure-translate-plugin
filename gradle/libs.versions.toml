@@ -1,5 +1,5 @@
 [versions]
-jackson = "2.22.1"
+jackson = "2.22.2"
 jackson_annotations = "2.22"
 junit = "5.14.0"
 wiremock = "3.13.2"
