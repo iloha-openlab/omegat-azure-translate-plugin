@@ -29,6 +29,8 @@ package org.omegat.connectors.machinetranslators.azure;
 
 import org.omegat.core.Core;
 import org.omegat.core.machinetranslators.BaseCachedTranslate;
+import org.omegat.core.machinetranslators.MachineTranslators;
+import org.omegat.filters2.master.PluginUtils;
 import org.omegat.gui.exttrans.IMachineTranslation;
 import org.omegat.gui.exttrans.MTConfigDialog;
 import org.omegat.util.CredentialsManager;
@@ -41,6 +43,7 @@ import java.awt.Dimension;
 import java.awt.Window;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import javax.swing.JCheckBox;
@@ -115,10 +118,21 @@ public class MicrosoftTranslatorAzure extends BaseCachedTranslate implements IMa
 
     /**
      * Unregister plugin.
-     * Currently not supported.
      */
     @SuppressWarnings("unused")
-    public static void unloadPlugins() {}
+    public static void unloadPlugins() {
+        // Core class should provide a way.
+        List<IMachineTranslation> machineTranslationList = MachineTranslators.getMachineTranslators();
+        for (IMachineTranslation mt: machineTranslationList) {
+            if (mt instanceof MicrosoftTranslatorAzure) {
+                mt.setEnabled(false);
+                // currently not working because MachineTranslators returns an unmodifiable list.
+                // machineTranslationList.remove(mt);
+                break;
+            }
+        }
+        PluginUtils.getMachineTranslationClasses().remove(MicrosoftTranslatorAzure.class);
+    }
 
     /**
      * Return a name of the connector.
